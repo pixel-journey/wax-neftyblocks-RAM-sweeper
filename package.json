@@ -1,0 +1,9 @@
+{
+  "name": "wax-neftyblocks-RAM-sweeper",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-strip-types --test src/chain-requests.test.ts"
+  }
+}
