@@ -1,5 +1,10 @@
 # wax-neftyblocks-RAM-sweeper
 
+> [!WARNING]
+> **Live reads and withdraws are UNTESTED.** The table reads (`get_table_rows`) and the withdraw actions built by this tool have never been run against the chain by Pixel Journey. Treat every displayed balance and every withdraw as unverified: check your row, the table name and the action name in the contract ABI on a block explorer before you sign anything.
+>
+> **NeftyBlocks is no longer maintained on WAX.** Its product website is gone. The contract accounts may still hold balances, but nobody maintains the platform, so confirm every contract detail yourself.
+
 > **Trust Label:** `recovery-documentation` (educational-reference for the recovery pattern)  
 > **Verification:** See [VERIFICATION-LOG.md](VERIFICATION-LOG.md) for honest status (currently UNTESTED for live table reads / withdraws).
 
@@ -15,7 +20,7 @@
 
 ## Critical disclaimers
 
-1. **NeftyBlocks** has been widely reported as **out of business / without a maintained product UI**. Do **not** treat this tool as an endorsement to deposit new funds into those contracts.
+1. **NeftyBlocks is no longer maintained on WAX** (out of business, with no maintained product UI). Do **not** treat this tool as an endorsement to deposit new funds into those contracts.
 2. Contract accounts in the HTML (`neftyblocksd`, `blend.nefty`, `neftyblocksp`) are **community recovery targets**. **Verify on a block explorer** (tables, ABI, your row) before signing anything.
 3. Table layout, action names, and quantity formats can change or differ by account. If the wallet rejects the action, stop and inspect the ABI — do not spam failed txs.
 4. This is **educational operational tooling**, not legal, financial, or audit advice.
@@ -27,7 +32,7 @@
 
 | Step | Behavior |
 |------|----------|
-| Connect | Anchor Link (no keys in the page) |
+| Connect | Anchor Link, loaded from unpkg (no keys in the page). Pixel Journey's current wallet standard is WharfKit; this page has not been migrated yet. |
 | Select | Multi-select Drops / Blends / Packs contract buttons |
 | Read | `get_table_rows` on configured table for your account scope |
 | Withdraw | Builds `withdraw`-style actions for selected contracts |
